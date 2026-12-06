@@ -84,6 +84,7 @@
         "type": "object",
         "title": "Test",
         "format": "grid-strict",
+        "id": "arr_items",
         "properties": {
           "testLocation": {
             "type": "string",

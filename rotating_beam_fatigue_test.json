@@ -152,7 +152,10 @@
           "rRatio": {
             "type": "number",
             "title": "R-Ratio",
-            "description": "Ratio of minimum stress to maximum stress (dimensionless; no units).",
+            "description": "Ratio of minimum stress to maximum stress (dimensionless; no units). Always -1 for rotating beam fatigue (fully reversed loading).",
+            "const": -1,
+            "default": -1,
+            "readOnly": true,
             "propertyOrder": 7,
             "options": {
               "grid_columns": 4

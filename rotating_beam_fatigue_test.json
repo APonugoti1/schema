@@ -129,6 +129,7 @@
             "type": "number",
             "title": "StressAmplitude_KSI",
             "description": "Enter the stress amplitude in kilopounds per square inch (ksi).",
+            "minimum": 0,
             "propertyOrder": 5,
             "options": {
               "grid_columns": 4

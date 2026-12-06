@@ -37,3 +37,20 @@ Handlebars.registerHelper('circleArea', function (diameterIn) {
     const dMm = d * 25.4;
     return (Math.PI * dMm * dMm / 4).toFixed(2);
 });
+
+// TENSILE-<IGSN>-<specimen>. The specimen is normalized so that "1", "01" and
+// "1 " map to the same ID, and so the ID is safe to use as an upload folder
+// name (no '/' or whitespace).
+Handlebars.registerHelper('tensileId', function (igsn, specimen) {
+    let spec = (specimen === undefined || specimen === null) ? '' : `${specimen}`.trim();
+    if (!igsn || !spec) {
+        return '';
+    }
+
+    spec = spec.replace(/[^A-Za-z0-9._-]+/g, '_');
+    if (/^\d+$/.test(spec)) {
+        spec = String(parseInt(spec, 10));
+    }
+
+    return `TENSILE-${igsn}-${spec}`;
+});

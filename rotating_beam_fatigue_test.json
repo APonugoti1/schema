@@ -41,26 +41,17 @@
     "uniqueId": {
       "type": "string",
       "title": "Unique ID",
-      "description": "Auto-generated unique ID for the rotating beam fatigue test record.",
+      "description": "Auto-generated unique ID. Format: RBF-'IGSN'-'hash of diameter and all test measurements'. Identical data for the same sample always yields the same ID.",
       "readOnly": true,
-      "template": "RBF-{{igsn}}-{{recordUuid}}",
+      "template": "{{rbfId igsn diameter tests}}",
       "watch": {
-        "igsn": "lookup",
-        "recordUuid": "recordUuid"
+        "igsn": "root.lookup",
+        "diameter": "root.diameterMm",
+        "tests": "root.tests"
       },
       "propertyOrder": 3,
       "options": {
         "grid_columns": 6
-      }
-    },
-    "recordUuid": {
-      "type": "string",
-      "format": "uuid",
-      "title": "Record UUID",
-      "readOnly": true,
-      "propertyOrder": 999,
-      "options": {
-        "hidden": true
       }
     },
     "diameterMm": {
@@ -213,7 +204,6 @@
   },
   "required": [
     "lookup",
-    "recordUuid",
     "diameterMm",
     "tests"
   ]

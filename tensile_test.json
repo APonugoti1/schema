@@ -59,9 +59,9 @@
     "uniqueId": {
       "type": "string",
       "title": "Unique ID",
-      "description": "Auto-generated unique ID for the tensile test record.",
+      "description": "Auto-generated unique ID. Format: TENSILE-'IGSN'-'specimen' (specimen trimmed, leading zeros dropped, characters other than letters, digits, '.', '_' and '-' replaced with '_').",
       "readOnly": true,
-      "template": "TENSILE-{{igsn}}-{{specimen}}",
+      "template": "{{tensileId igsn specimen}}",
       "watch": {
         "igsn": "lookup",
         "specimen": "specimen"

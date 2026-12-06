@@ -12,12 +12,12 @@
           "type": "string",
           "title": "Target Path",
           "watch": {
-            "igsn": "root.lookup"
+            "uniqueId": "root.uniqueId"
           },
           "options": {
             "hidden": true
           },
-          "template": "{{igsn}}"
+          "template": "{{uniqueId}}"
         },
         "file": {
           "type": "string",

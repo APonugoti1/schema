@@ -27,3 +27,12 @@ window.JSONEditor.defaults.callbacks.autocomplete = {
         return `${result.igsn}`;
     }
 };
+
+Handlebars.registerHelper('ksiToMpa', function (stressAmplitudeKsi) {
+    const ksi = parseFloat(stressAmplitudeKsi);
+    if (isNaN(ksi)) {
+        return '';
+    }
+
+    return (ksi * 6.894757293168361).toFixed(2);
+});

@@ -56,11 +56,26 @@
       },
       "propertyOrder": 0
     },
+    "uniqueId": {
+      "type": "string",
+      "title": "Unique ID",
+      "description": "Auto-generated unique ID for the tensile test record.",
+      "readOnly": true,
+      "template": "TENSILE-{{igsn}}-{{specimen}}",
+      "watch": {
+        "igsn": "lookup",
+        "specimen": "specimen"
+      },
+      "propertyOrder": 1,
+      "options": {
+        "grid_columns": 6
+      }
+    },
     "specimen": {
       "type": "string",
       "title": "Specimen",
       "description": "Specimen number",
-      "propertyOrder": 1,
+      "propertyOrder": 2,
       "options": {
         "grid_columns": 3
       }
@@ -69,7 +84,7 @@
       "type": "string",
       "title": "APL ID",
       "description": "APL identifier for the sample (e.g. T1)",
-      "propertyOrder": 2,
+      "propertyOrder": 3,
       "options": {
         "grid_columns": 3
       }
@@ -79,7 +94,7 @@
       "title": "Diameter (in)",
       "description": "Diameter of the round coupon in inches (in).",
       "minimum": 0,
-      "propertyOrder": 3,
+      "propertyOrder": 4,
       "options": {
         "grid_columns": 4
       }
@@ -93,7 +108,7 @@
       "watch": {
         "d": "root.diameterIn"
       },
-      "propertyOrder": 4,
+      "propertyOrder": 5,
       "options": {
         "grid_columns": 4
       }
@@ -103,7 +118,7 @@
       "title": "Strain 1 gauge length (in)",
       "description": "Strain 1 gauge length in inches (in).",
       "minimum": 0,
-      "propertyOrder": 5,
+      "propertyOrder": 6,
       "options": {
         "grid_columns": 4
       }
@@ -113,7 +128,7 @@
       "title": "Displacement Rate (in/min)",
       "description": "Crosshead displacement rate in inches per minute (in/min).",
       "minimum": 0,
-      "propertyOrder": 6,
+      "propertyOrder": 7,
       "options": {
         "grid_columns": 4
       }
@@ -123,7 +138,7 @@
       "title": "Modulus (GPa)",
       "description": "Elastic modulus in gigapascals (GPa).",
       "minimum": 0,
-      "propertyOrder": 7,
+      "propertyOrder": 8,
       "options": {
         "grid_columns": 4
       }
@@ -133,7 +148,7 @@
       "title": "0.2% Offset Yield (GPa)",
       "description": "0.2% offset yield strength in gigapascals (GPa).",
       "minimum": 0,
-      "propertyOrder": 8,
+      "propertyOrder": 9,
       "options": {
         "grid_columns": 4
       }
@@ -143,7 +158,7 @@
       "title": "UTS (GPa)",
       "description": "Ultimate tensile strength in gigapascals (GPa).",
       "minimum": 0,
-      "propertyOrder": 9,
+      "propertyOrder": 10,
       "options": {
         "grid_columns": 4
       }
@@ -152,7 +167,7 @@
       "type": "string",
       "title": "Comments",
       "description": "Additional notes (e.g. round coupons ~33mm gauge)",
-      "propertyOrder": 10,
+      "propertyOrder": 11,
       "options": {
         "grid_columns": 12
       }
@@ -161,7 +176,7 @@
       "title": "Raw data files",
       "description": "Upload raw test exports (Time (s), Displacement (in), Force (lbf), Strain 1 (%), Stress (MPa)). Make sure they have unique names.",
       "$ref": "#/definitions/files",
-      "propertyOrder": 11
+      "propertyOrder": 12
     }
   },
   "required": [

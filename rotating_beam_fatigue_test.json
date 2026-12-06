@@ -38,12 +38,26 @@
       },
       "propertyOrder": 2
     },
+    "uniqueId": {
+      "type": "string",
+      "title": "Unique ID",
+      "description": "Auto-generated unique ID for the rotating beam fatigue test record.",
+      "readOnly": true,
+      "template": "RBF-{{igsn}}",
+      "watch": {
+        "igsn": "lookup"
+      },
+      "propertyOrder": 3,
+      "options": {
+        "grid_columns": 6
+      }
+    },
     "diameterMm": {
       "type": "number",
       "title": "Diameter (mm)",
       "description": "Enter the cylindrical sample diameter in millimeters (mm).",
       "minimum": 0,
-      "propertyOrder": 3,
+      "propertyOrder": 4,
       "options": {
         "grid_columns": 6
       }
@@ -53,7 +67,7 @@
       "title": "Tests",
       "description": "Rotating beam fatigue test measurements",
       "format": "tabs",
-      "propertyOrder": 4,
+      "propertyOrder": 5,
       "items": {
         "type": "object",
         "title": "Test",
